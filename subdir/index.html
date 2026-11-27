@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CA2</title>
+
+    <script type="module" src="main.js"></script>
+
+    <!-- Student Number: C22712031 -->
+    <!-- TU Code: TU856 -->
+</head>
+
+<body>
+    <!--------------------------- given ------------------------------>
+    <template id="shape-card-template">
+        <style>
+            .card {
+                aspect-ratio: 1 / 1;
+                width: 100%;
+                height: auto;
+                border: var(--card-border) solid gray;
+                transition: transform 0.6s;
+                transform-style: preserve-3d;
+                position: relative;
+            }
+
+            .card-face-down {
+                transform: rotateY(180deg);
+
+            }
+
+            .card-face-up {
+                transform: rotateY(0deg);
+            }
+
+            .card-back,
+            .card-front {
+                position: absolute;
+                backface-visibility: hidden;
+            }
+
+            .card-back {
+                transform: rotateY(180deg);
+            }
+        </style>
+        <div class="card card-face-down">    
+            <svg class="card-front" viewBox="0 0 100 100" height="100%" width="100%">
+                <polygon id="triangle" points="50,11 5,89 95,89" fill-opacity="0" />
+                <rect id="square" height="80" width="80" x="10" y="10" fill-opacity="0" />
+                <circle id="circle" r="40" cx="50" cy="50" fill-opacity="0" />
+            </svg>
+            <svg class="card-back" height="100%" width="100%" style="background-color: gray;">
+                <!-- I made the question mark a bit bigger on the gray card and balanced it with the size of the gray card -->
+                <text x="50%" y="55%" dominant-baseline="central" text-anchor="middle" font-size="180" fill="black">?</text>
+            </svg>
+        </div>
+    </template>
+
+
+    <!-- This is to display the 3X4 card shapes into a grid where four cards are placed in each of the three rows -->
+    <style>
+        /* This is for the placement of the card grid to be in the center of the page */
+        body {
+            background: #F4F4F4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            width: min(90vw, 1050px);
+            margin: 0 auto;
+        }
+
+        .is-hidden {
+            display: none !important;
+        }
+
+        .message {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 24px;
+        }
+
+        .play-again-button {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+            background-color: #ECD444;
+            color: #6E2594;
+            border-radius: 12px;
+            border: 6px solid #6E2594;
+            padding: 14px 40px;
+        }
+
+        .average-clicks-button {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+            background-color: #B6EEA6;
+            color: #14591D;
+            border-radius: 12px; 
+            border: 6px solid #14591D;
+            padding: 14px 40px;
+        }
+
+        .average-clicks-display {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        #memoriaDialog {
+            border: 8px solid #191919;
+            border-radius: 40px;
+            padding: 20px;
+            width: 50%;
+            margin-top: -10%;
+            box-shadow: 0 10px 15px #363636;
+            background-color: #E6E8E6;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 48px;
+        }
+
+        .end-game-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+    </style>
+ 
+    <!-- The card rendering will be named as card-shape-game -->
+    <card-shape-game size="3x4">
+        <div class="card-grid"></div>
+        <div class="end-game-screen">
+            <dialog open id="memoriaDialog">
+                <h1>End of Memoria Game</h1> 
+                <p class="message"></p>
+                <!-- Combined the two buttons together so that it stays on the same line and displays in the center -->
+                <div class="end-game-buttons">
+                    <button type="button" class="play-again-button">Play Again</button>
+                    <button class="average-clicks-button">Show Average Clicks</button>
+                </div>
+                <!-- Displays the average clicks -->
+                <p class="average-clicks-display"></p>
+            </dialog>
+        </div>
+    </card-shape-game>
+</body>
+
+</html>
