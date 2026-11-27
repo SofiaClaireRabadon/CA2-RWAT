@@ -8,7 +8,7 @@
   "main": "index.js",
   "scripts": {
     "test": "node --experimental-vm-modules --no-warnings=ExperimentalWarning ./node_modules/.bin/jest",
-    "build": "vite build"
+    "build": "vite build --base=./"
   },
   "dependencies": {
     "firebase": "^13.4.0"
